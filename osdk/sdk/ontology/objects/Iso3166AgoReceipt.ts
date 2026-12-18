@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketEntryPhase } from './MarketEntryPhase.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Iso3166AgoSchemeEntry } from './Iso3166AgoSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,28 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RegistryRecord {
+export namespace Iso3166AgoReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'iso3166Code'
-    | 'nifNumber'
-    | 'registrationDate'
-    | 'registrationNumber'
-    | 'status'
-    | 'taxVerificationLevel'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly auditEntries: AuditLedgerEntry.ObjectSet;
-    readonly marketEntryPhase: $SingleLinkAccessor<MarketEntryPhase>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166AgoSchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,12 +58,6 @@ export namespace RegistryRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -71,39 +70,39 @@ export namespace RegistryRecord {
     /**
      *   property status: active
      *
-     *   display name: 'Iso3166Code'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly iso3166Code: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NifNumber'
+     *   display name: 'ReceiptId'
      */
-    readonly nifNumber: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationNumber'
+     *   display name: 'RootCid'
      */
-    readonly registrationNumber: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'SchemeEntryId'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TaxVerificationLevel'
+     *   display name: 'StorageBackend'
      */
-    readonly taxVerificationLevel: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace RegistryRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RegistryRecord, RegistryRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166AgoReceipt, Iso3166AgoReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegistryRecord.Props = keyof RegistryRecord.Props,
-  > = $Osdk.Instance<RegistryRecord, OPTIONS, K>;
+    K extends keyof Iso3166AgoReceipt.Props = keyof Iso3166AgoReceipt.Props,
+  > = $Osdk.Instance<Iso3166AgoReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegistryRecord.Props = keyof RegistryRecord.Props,
+    K extends keyof Iso3166AgoReceipt.Props = keyof Iso3166AgoReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RegistryRecord extends $ObjectTypeDefinition {
+export interface Iso3166AgoReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RegistryRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166AgoReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RegistryRecord.ObjectSet;
-    props: RegistryRecord.Props;
-    linksType: RegistryRecord.Links;
-    strictProps: RegistryRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'RegistryRecord';
-    description: 'A record in the market-entry registry tracking entities that have registered for public-sector procurement in Angola.';
-    displayName: 'Registry Record';
+    objectSet: Iso3166AgoReceipt.ObjectSet;
+    props: Iso3166AgoReceipt.Props;
+    linksType: Iso3166AgoReceipt.Links;
+    strictProps: Iso3166AgoReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166AgoReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-AGO.';
+    displayName: 'ISO3166-AGO Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +160,24 @@ export interface RegistryRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
-      marketEntryPhase: $ObjectMetadata.Link<MarketEntryPhase, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166AgoSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,12 +193,6 @@ export interface RegistryRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -201,39 +205,39 @@ export interface RegistryRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Iso3166Code'
+       *   display name: 'OntologyVerificationState'
        */
-      iso3166Code: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NifNumber'
+       *   display name: 'ReceiptId'
        */
-      nifNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationNumber'
+       *   display name: 'RootCid'
        */
-      registrationNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'SchemeEntryId'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TaxVerificationLevel'
+       *   display name: 'StorageBackend'
        */
-      taxVerificationLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface RegistryRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RegistryRecord';
+    rid: 'ri.Iso3166AgoReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RegistryRecord = {
+export const Iso3166AgoReceipt = {
   type: 'object',
-  apiName: 'RegistryRecord',
+  apiName: 'Iso3166AgoReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RegistryRecord',
+    rid: 'ri.Iso3166AgoReceipt',
   },
-} satisfies RegistryRecord & { internalDoNotUseMetadata: { rid: string } } as RegistryRecord;
+} satisfies Iso3166AgoReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166AgoReceipt;
